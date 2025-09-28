@@ -1,0 +1,22 @@
+name: Django Unit Tests
+on:
+  push:
+    branches: ["main", "release"]
+  pull_request:
+    branches: ["main", "release"]
+
+jobs:
+  Django_Testing:
+    name: Django Testing
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.11-alpine
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Install Pipenv
+        run: pip install pipenv
+      - name: Install Dependencies with Pipenv
+        run: pipenv install --system --deploy --dev
+      - name: Run Tests
+        run: python manage.py test

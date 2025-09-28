@@ -1,0 +1,87 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Django migrations
+#**/migrations/
+#!**/migrations/__init__.py
+
+# SQLite database (if used)
+*.sqlite3
+
+# PostgreSQL dumps
+*.dump
+*.sql
+
+# Media & static files (optional - comment out if managed with git)
+media/
+staticfiles/
+static_root/
+
+# Secret settings (if any)
+.env
+*.env
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# pipenv, poetry
+#Pipfile.lock
+poetry.lock
+
+# Pytest cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MyPy, Pyright, Pylint
+.mypy_cache/
+.pyright/
+.pylint.d/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Node-related (if using Tailwind/React etc.)
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Docker
+*.pid
+*.tar
+*.db
+*.pidfile
+.dockerignore
+
+# Mac and Linux files
+.DS_Store
+.Trashes
+*.~lock.*

@@ -1,0 +1,434 @@
+openapi: 3.0.3
+info:
+  title: Bad Habits API
+  version: 1.0.0
+  description: Bad Habits
+paths:
+  /api/v1/currency/:
+    get:
+      operationId: v1_currency_retrieve
+      tags:
+      - Currency
+      security:
+      - knoxApiToken: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrencyRead'
+          description: ''
+  /api/v1/habits/:
+    get:
+      operationId: v1_habits_retrieve
+      tags:
+      - Habits
+      security:
+      - knoxApiToken: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HabitRead'
+              examples:
+                Sample:
+                  value:
+                    time_saving: 14
+                    money_saving:
+                      USD:
+                        name: US Dollar
+                        symbol: $
+                        value: 125
+                      EUR:
+                        name: Euro
+                        symbol: €
+                        value: 90
+                    habits:
+                    - habit_user_id: 3
+                      habit_name: No coffee
+                      progress_id: 12
+                      start_date: '2025-09-01T08:00:00Z'
+                      objective_days: 30
+                      objective_category: MONEY
+                      objective_value: 5
+                      last_failure_date: null
+                      currency:
+                        id: 1
+                        code: USD
+                        name: US Dollar
+                        symbol: $
+          description: ''
+    post:
+      operationId: v1_habits_create
+      tags:
+      - Habits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HabitCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HabitCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HabitCreate'
+        required: true
+      security:
+      - knoxApiToken: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              examples:
+                Sample:
+                  value:
+                    habit_id: 1
+          description: Created
+  /api/v1/habits/{id}/:
+    delete:
+      operationId: v1_habits_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Habits
+      security:
+      - knoxApiToken: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/habits/templates/:
+    get:
+      operationId: v1_habits_templates_retrieve
+      tags:
+      - Habits
+      security:
+      - knoxApiToken: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HabitTemplateRead'
+          description: ''
+  /api/v1/profiles/email/login/:
+    post:
+      operationId: v1_profiles_email_login_create
+      tags:
+      - Accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileEmailRead'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfileEmailRead'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfileEmailRead'
+        required: true
+      security:
+      - knoxApiToken: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfileEmailRead'
+          description: ''
+  /api/v1/profiles/email/logout/:
+    post:
+      operationId: v1_profiles_email_logout_create
+      tags:
+      - Accounts
+      security:
+      - knoxApiToken: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/profiles/email/registration/:
+    post:
+      operationId: v1_profiles_email_registration_create
+      tags:
+      - Accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfilePasswordCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfilePasswordCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfilePasswordCreate'
+        required: true
+      security:
+      - knoxApiToken: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfilePasswordCreate'
+          description: ''
+  /api/v1/progress/habit/{id}/:
+    get:
+      operationId: v1_progress_habit_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Progress
+      security:
+      - knoxApiToken: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgressDetail'
+          description: ''
+  /api/v1/progress/habit/failure/:
+    post:
+      operationId: v1_progress_habit_failure_create
+      tags:
+      - Progress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressFailureCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProgressFailureCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProgressFailureCreate'
+        required: true
+      security:
+      - knoxApiToken: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgressFailureCreate'
+          description: ''
+components:
+  schemas:
+    CurrencyRead:
+      type: object
+      properties:
+        name:
+          type: string
+        code:
+          type: string
+          maxLength: 10
+        symbol:
+          type: string
+          maxLength: 10
+      required:
+      - code
+      - name
+      - symbol
+    Detail:
+      type: object
+      properties:
+        start_date:
+          type: string
+          format: date-time
+        habit_name:
+          type: string
+        objective_days:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        objective_category:
+          $ref: '#/components/schemas/ObjectiveCategoryEnum'
+        objective_value:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        currency:
+          allOf:
+          - $ref: '#/components/schemas/CurrencyRead'
+          readOnly: true
+        last_failure_date:
+          type: string
+          format: date-time
+          nullable: true
+        notification_enabled:
+          type: boolean
+      required:
+      - currency
+      - habit_name
+      - objective_category
+      - objective_days
+      - objective_value
+      - start_date
+    HabitCreate:
+      type: object
+      properties:
+        habit_name:
+          type: string
+          maxLength: 100
+        progress:
+          $ref: '#/components/schemas/ProgressRead'
+      required:
+      - habit_name
+      - progress
+    HabitRead:
+      type: object
+      properties:
+        time_saving:
+          type: string
+          readOnly: true
+        money_saving:
+          type: string
+          readOnly: true
+        habits:
+          type: string
+          readOnly: true
+      required:
+      - habits
+      - money_saving
+      - time_saving
+    HabitTemplateRead:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        icon:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - description
+      - id
+      - name
+    History:
+      type: object
+      properties:
+        failure_date:
+          type: string
+          format: date-time
+          readOnly: true
+        days:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - days
+      - failure_date
+    ObjectiveCategoryEnum:
+      enum:
+      - MONEY
+      - TIME
+      type: string
+      description: |-
+        * `MONEY` - Money
+        * `TIME` - Time
+    ProgressDetail:
+      type: object
+      properties:
+        progress:
+          $ref: '#/components/schemas/Detail'
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/History'
+      required:
+      - history
+      - progress
+    ProgressFailureCreate:
+      type: object
+      properties:
+        habit_id:
+          type: integer
+          minimum: 1
+      required:
+      - habit_id
+    ProgressRead:
+      type: object
+      properties:
+        start_date:
+          type: string
+          format: date-time
+        days:
+          type: integer
+          minimum: 1
+        category:
+          type: string
+        value:
+          type: integer
+          minimum: 1
+        currency:
+          type: string
+      required:
+      - category
+      - days
+      - start_date
+      - value
+    UserProfileEmailRead:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required:
+      - email
+      - password
+    UserProfilePasswordCreate:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        password:
+          type: string
+          maxLength: 128
+      required:
+      - email
+      - first_name
+      - last_name
+      - password
+  securitySchemes:
+    knoxApiToken:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"
