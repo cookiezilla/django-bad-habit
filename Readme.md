@@ -59,3 +59,5 @@ There will be a implementation of Goal/Milestone system that will allow us to se
 ### Swagger doc:
 
 Once deployed the swagger documentation should be in this path: /api/schema/swagger-ui
+
+Testing URL for swagger: https://badhabit-server-test.server.badhabit.rareparrot.io/api/schema/swagger-ui/
